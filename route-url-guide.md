@@ -49,3 +49,7 @@
 - {POST} `/users` : add user
 - {PATCH} `/users/:srl` : edit user
 - {DELETE} `/users/:srl` : delete user
+
+### auth
+- {POST} `/auth/login` : post login
+- {POST} `/auth/logout` : post logout
