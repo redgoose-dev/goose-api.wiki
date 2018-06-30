@@ -53,7 +53,5 @@
 ### auth
 - {POST} `/auth/login` : post login
 - {POST} `/auth/logout` : post logout
-
-### token
-- {POST} `/token/make` : make token
-- {POST} `/token/refresh` : refresh token
+- {POST} `/token/make-token` : make token
+- {POST} `/token/refresh-token` : refresh token
