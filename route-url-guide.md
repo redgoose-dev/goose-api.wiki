@@ -53,5 +53,6 @@
 ### auth
 - {POST} `/auth/login` : post login
 - {POST} `/auth/logout` : post logout
-- {POST} `/token/make-token` : make token
-- {POST} `/token/refresh-token` : refresh token
+- {POST} `/token/token-make` : make token (사용할지 고민중..)
+- {POST} `/token/token-decode` : decode token (사용할지 고민중..)
+- {POST} `/token/token-revoke` : revoke token
