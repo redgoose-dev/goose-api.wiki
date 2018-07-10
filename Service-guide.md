@@ -5,29 +5,56 @@
 
 ### get items list
 
-[GET] `/apps`
+__[GET]__ `/apps`
 
-#### headers
+##### headers
 
-| name | example | description |
-|---|---|---|
-| Authorization | `PUBLIC_TOKEN` | 공개용 토큰을 사용합니다. |
+- Authorization: {PUBLIC_TOKEN}
 
-#### parameter
+##### parameter
 
 | name | type | example | description |
 |:---:|:---:|---|---|
 | id | string | `goose_app` | app id |
 | name | string | `Goose's app` | app name |
 
-#### response
+Common parameter : [Shortcuts](#global-parameter--index)
+
+##### response
 
 | key | type | note |
 |:---:|:---:|---|
 | code | number | response code |
 | total | number | 총 갯수 |
 | data | array | result data |
-| success | boolean |  |
+| success | boolean | 처리 성공여부 |
+
+### get item
+
+__[GET]__ `/apps/[i:srl]`
+
+##### headers
+
+| name | example | description |
+|---|---|---|
+| Authorization | `PUBLIC_TOKEN` | 공개용 토큰을 사용합니다. |
+
+##### parameter
+
+| name | type | example | description |
+|:---:|:---:|---|---|
+| field | string | `srl,id,name` | 가져오려는 필드 |
+
+Common parameter : [Shortcuts](#global-parameter--item)
+
+##### response
+
+| key | type | note |
+|:---:|:---:|---|
+| code | number | response code |
+| data | array | result data |
+| success | boolean | 처리 성공여부 |
+
 
 
 ## articles
@@ -37,9 +64,7 @@
 
 -------
 
-## global parameter
-
-### index
+## global parameter / index
 
 데이터 리스트에서 공통적으로 사용하는 파라메터입니다.
 
@@ -50,5 +75,14 @@
 | size | number | `20` | 한페이지에 가져오는 글 갯수 |
 | sort | string | `desc|asc` | 역순으로 정렬 |
 | order | string | `srl` | 정렬하는 기준이 되는 필드 |
+| field | string | `srl,title` | 가져오려는 필드 |
+| min | number | `0|1` | 결과값을 압축 |
+
+## global parameter / item
+
+하나를 선택한 데이터에서 공통적으로 사용하는 파라메터입니다.
+
+| name | type | example | description |
+|:---:|:---:|---|---|
 | field | string | `srl,title` | 가져오려는 필드 |
 | min | number | `0|1` | 결과값을 압축 |
