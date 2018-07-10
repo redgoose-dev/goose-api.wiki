@@ -1,58 +1,76 @@
 ### base
-- {GET} `/` : open intro (web)
+| method | url | name |
+|--------|-----|------|
+| GET | `/` | open intro |
+| GET | `/hello` | hello world |
 
 ### apps
-- {GET} `/apps` : get apps
-- {GET} `/apps/:srl` : get app
-- {POST} `/apps` : add app
-- {PATCH} `/apps/:srl` : edit app
-- {DELETE} `/apps/:srl` : delete app
+| method | url | name |
+|--------|-----|------|
+| GET | `/apps ` | get apps |
+| GET | `/apps/:srl` | get app |
+| POST | `/apps` | add app |
+| POST | `/apps/:srl/edit` | edit app |
+| POST | `/apps/:srl/delete` | delete app |
 
 ### articles
-- {GET} `/articles` : get articles
-- {GET} `/articles/:srl` get article
-- {POST} `/articles` : add article
-- {PATCH} `/articles/:srl` : edit article
-- {DELETE} `/articles/:srl` : delete article
+| method | url | name |
+|--------|-----|------|
+| GET | `/articles ` | get articles |
+| GET | `/articles/:srl` | get article |
+| POST | `/articles` | add article |
+| POST | `/articles/:srl/edit` | edit article |
+| POST | `/articles/:srl/delete` | delete article |
 
 ### categories
-- {GET} `/categories` : get categories
-- {GET} `/categories/:srl` : get category
-- {POST} `/categories` : add category
-- {PATCH} `/categories/:srl` : edit category
-- {DELETE} `/categories/:srl` : delete category
+| method | url | name |
+|--------|-----|------|
+| GET | `/categories` | get categories |
+| GET | `/categories/:srl` | get category |
+| POST | `/categories` | add category |
+| POST | `/categories/:srl/edit` | edit category |
+| POST | `/categories/:srl/delete` | delete category |
 
 ### files
-- {GET} `/files` : get files
-- {GET} `/files/:srl` : get file
-- {POST} `/files` : add file
-- {PATCH} `/files/:srl` : edit file
-- {DELETE} `/files/:srl` : delete file
+| method | url | name |
+|--------|-----|------|
+| GET | `/files` | get files |
+| GET | `/files/:srl` | get file |
+| POST | `/files` | add file |
+| POST | `/files/:srl/edit` | edit file |
+| POST | `/files/:srl/delete` | delete file |
 
 ### json
-- {GET} `/json` : get json list
-- {GET} `/json/:srl` : get json
-- {POST} `/json` : add json
-- {PATCH} `/json/:srl` : edit json
-- {DELETE} `/json/:srl` : delete json
+| method | url | name |
+|--------|-----|------|
+| GET | `/json` | get json index |
+| GET | `/json/:srl` | get json |
+| POST | `/json` | add json |
+| POST | `/json/:srl/edit` | edit json |
+| POST | `/json/:srl/delete` | delete json |
 
 ### nests
-- {GET} `/nests` : get nests
-- {GET} `/nests/:srl` : get nest
-- {POST} `/nests` : add nest
-- {PATCH} `/nests/:srl` : edit nest
-- {DELETE} `/nests/:srl` : delete nest
+| method | url | name |
+|--------|-----|------|
+| GET | `/nests` | get nests |
+| GET | `/nests/:srl` | get nest |
+| POST | `/nests` | add nest |
+| POST | `/nests/:srl/edit` | edit nest |
+| POST | `/nests/:srl/delete` | delete nest |
 
 ### users
-- {GET} `/users` : get users
-- {GET} `/users/:srl` : get user
-- {POST} `/users` : add user
-- {PATCH} `/users/:srl` : edit user
-- {DELETE} `/users/:srl` : delete user
+| method | url | name |
+|--------|-----|------|
+| GET | `/users` | get users |
+| GET | `/users/:srl` | get user |
+| POST | `/users` | add user |
+| POST | `/users/:srl/edit` | edit user |
+| POST | `/users/:srl/delete` | delete user |
+| POST | `/users/:srl/change-password` | change password |
 
 ### auth
-- {POST} `/auth/login` : post login
-- {POST} `/auth/logout` : post logout
-- {POST} `/token/token-make` : make token (사용할지 고민중..)
-- {POST} `/token/token-decode` : decode token (사용할지 고민중..)
-- {POST} `/token/token-revoke` : revoke token
+| method | url | name |
+|--------|-----|------|
+| POST | `/auth/login` | login |
+| POST | `/auth/logout` | logout |
+| POST | `/auth/token-clear` | token cleaner |
