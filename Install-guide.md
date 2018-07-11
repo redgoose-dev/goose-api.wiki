@@ -53,7 +53,7 @@ nano .env
 ```
 
 `.env` 파일에서 다음 내용을 참고하여 편집합니다. 우선 작동을 위하여 필요한 항목만 수정합니다.  
-`.env`의 항목에 대한 가이드는 [.env 항목 가이드] 페이지를 참고해주세요.
+`.env`의 항목에 대한 가이드는 [.env 항목 가이드](https://github.com/RedgooseDev/goose-api/wiki/dotEnv-guide) 페이지를 참고해주세요.
 
 ```
 PATH_URL=http://localhost:8000
