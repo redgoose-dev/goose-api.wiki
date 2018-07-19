@@ -478,8 +478,19 @@ article 들을 그루핑하는 역할을 합니다. category도 같은 기능을
 로그아웃 합니다.  
 만료된 토큰이 아니라면 블랙리스트에 토큰을 등록합니다.
 
-### token clear
-- url: `/auth/token-clear`
+<p><br/></p>
+
+## token
+
+### decode
+- url: `/token/clear`
+- method: POST
+- token level: public
+
+토큰속의 `data`필드에 있는 값들을 가져옵니다. 주로 유저 정보들입니다.
+
+### clear
+- url: `/token/token-clear`
 - method: POST
 - token level: admin
 
