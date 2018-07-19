@@ -82,7 +82,7 @@ DB_PASSWORD=1234
 ./script.sh start
 ```
 
-브라우저에서 `http://localhost:8000/hello`로 접속하면 json 형태의 결과값이 출력되는것을 확인할 수 있습니다.  
+브라우저에서 `http://localhost:8000`로 접속하면 json 형태의 결과값이 출력되는것을 확인할 수 있습니다.  
 `Authorization` 관련 오류가 출력되는데 API 클라이언트(paw, postman)를 통하여 `Headers` 영역에서 `Authorization`키를 만들어서 값은 인스톨이 끝났을때 출력된 토큰값을 입력해서 실행합니다.
 
 API 클라이언트에서 다시 요청을 해보면 `200`코드로 된 결과값을 확인하면 
