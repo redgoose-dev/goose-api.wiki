@@ -469,6 +469,7 @@ article 들을 그루핑하는 역할을 합니다. category도 같은 기능을
 |:---:|:---:|---|---|
 | email | string | `abc@abc.com` | 이메일 주소 |
 | pw | string | `bar` | 패스워드 |
+| host | string | `localhost:3000` | 클라이언트 호스트 주소 |
 
 ### logout
 - url: `/auth/logout`
