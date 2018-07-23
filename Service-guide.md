@@ -488,7 +488,7 @@ article 들을 그루핑하는 역할을 합니다. category도 같은 기능을
 - method: POST
 - token level: public
 
-토큰속의 `data`필드에 있는 값들을 가져옵니다. 주로 유저 정보들입니다.
+토큰속의 `data`필드에 있는 값들을 가져옵니다. 토큰이 어떤값이 들어있는지 확인하기 위하여 사용됩니다.
 
 ### clear
 - url: `/token/token-clear`
