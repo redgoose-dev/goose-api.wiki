@@ -518,6 +518,7 @@ API를 사용하기 위하여 반드시 headers에서 토큰값을 넣어줘야�
 |:---:|:---:|---|---|
 | field | string | `srl,title` | 가져오려는 필드이름 |
 | limit | string | `0,20` | 출력 갯수를 잘라냅니다. `20`형태로 넣으면 20개를 가져오고, `2,10`으로 넣으면 2번째부터 10번째까지 가져옵니다. |
+| unlimit | number | `0|1` | 제한없이 글을 불러오려면 값을 넣어줍니다. |
 | page | number | `1` | page number |
 | size | number | `20` | 한페이지에 가져오는 글 갯수 |
 | sort | string | `desc|asc` | 역순으로 정렬 |
