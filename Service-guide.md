@@ -85,7 +85,7 @@
 
 | name | type | example | description |
 |:---:|:---:|---|---|
-| hit | number | `0|1` | 이 항목을 `1`로 넣어서 사용하면 응답을 받을때 조회수가 올라갑니다. |
+| hit | number | `0\|1` | 이 항목을 `1`로 넣어서 사용하면 응답을 받을때 조회수가 올라갑니다. |
 
 ### add article
 - url: `/articles`
@@ -228,7 +228,7 @@ article에 대한 분류로 사용합니다. 가장 작은 단위로 그루핑�
 | key | type | example | description |
 |:---:|:---:|---|---|
 | article_srls | number | `1` | `article srl` 값입니다. 파일을 여러개 올리면 그 갯수만큼 여러개 지정해줄 수 있습니다. ex) 1,2,3 |
-| ready | string | `0|1` | 대기상태 |
+| ready | string | `0\|1` | 대기상태 |
 | files | File |  | 업로드 파일 |
 
 ### edit file
@@ -242,7 +242,7 @@ article에 대한 분류로 사용합니다. 가장 작은 단위로 그루핑�
 | key | type | example | description |
 |:---:|:---:|---|---|
 | article_srl | number | `1` | `article srl` 값입니다. |
-| ready | string | `0|1` | 대기상태 |
+| ready | string | `0\|1` | 대기상태 |
 | files | File |  | 업로드 파일 |
 
 ### delete file
@@ -518,20 +518,20 @@ API를 사용하기 위하여 반드시 headers에서 토큰값을 넣어줘야�
 |:---:|:---:|---|---|
 | field | string | `srl,title` | 가져오려는 필드이름 |
 | limit | string | `0,20` | 출력 갯수를 잘라냅니다. `20`형태로 넣으면 20개를 가져오고, `2,10`으로 넣으면 2번째부터 10번째까지 가져옵니다. |
-| unlimit | number | `0|1` | 제한없이 글을 불러오려면 값을 넣어줍니다. |
+| unlimit | number | `0\|1` | 제한없이 글을 불러오려면 값을 넣어줍니다. |
 | page | number | `1` | page number |
 | size | number | `20` | 한페이지에 가져오는 글 갯수 |
 | sort | string | `desc|asc` | 역순으로 정렬 |
 | order | string | `srl` | 정렬하는 기준이 되는 필드 |
 | field | string | `srl,title` | 가져오려는 필드 |
-| min | number | `0|1` | 결과값을 압축 |
+| min | number | `0\|1` | 결과값을 압축 |
 
 다음은 __하나를 선택한 데이터__에서 공통적으로 사용하는 파라메터입니다.
 
 | name | type | example | description |
 |:---:|:---:|---|---|
 | field | string | `srl,title` | 가져오려는 필드이름 |
-| min | number | `0|1` | 결과값을 압축 |
+| min | number | `0\|1` | 결과값을 압축 |
 
 ### global response
 다음은 모든 응답이 기본적으로 출력되는 값입니다.
