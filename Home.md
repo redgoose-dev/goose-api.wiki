@@ -17,6 +17,7 @@ https://github.com/RedgooseDev/goose-api/wiki/dotEnv-guide
 
 ### Service guide
 
-API 요청에 관련된 안내와 사용방법들을 기록한 페이지입니다.
+API 요청에 관련된 안내와 사용방법들을 기록한 페이지입니다.  
+`module controller` 이름으로된 페이지로 작성되었습니다.
 
-https://github.com/RedgooseDev/goose-api/wiki/Service-guide
+https://github.com/redgoose-dev/goose-api/blob/master/controller/README.md
