@@ -87,6 +87,29 @@ mysql port
 
 ----
 
+### USE_CHECK_OPTIONS_METHOD
+
+`{true|false}`
+
+브라우저에서 `METHOD=POST`형식으로 요청하면 (예를들어 로그인같은경우..) 메서드를 `options`형식으로 요청을 한번하고 서버에다 요청해도 되는지 확인하고 다시 요청합니다. (보안적인 측면인 이유..)  
+그래서 서버의 헤더에서 헤더를 설정해줄 필요가 있습니다. 만약에 서버에서 헤더를 설정할 수 없다면 php가 실행되는 API에서 설정할 수 있도록 준비해두었습니다.
+
+서버에서의 설정은 대략 다음과 같습니다. (nginx)
+
+```
+header('Access-Control-Allow-Origin: *');
+header("Access-Control-Allow-Credentials: true");
+header('Access-Control-Allow-Headers: X-Requested-With');
+header('Access-Control-Allow-Headers: Content-Type');
+header('Access-Control-Allow-Headers: Authorization');
+header('Access-Control-Allow-Methods: POST, GET, OPTIONS');
+header('Access-Control-Max-Age: 86400');
+```
+
+api와 서버(apache or nginx)에서 동시에 설정이 되어있으면 여러번 헤더가 설정되어있다고 작동되지 않아서 이렇게 사용할지 안할지에 대한 값을 추가하게 되었습니다.
+
+----
+
 ### TIMEZONE
 
 기본 time zone 설정합니다.
