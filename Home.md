@@ -7,13 +7,15 @@ wiki에 작성된 내용의 소개는 다음과 같습니다.
 
 프로그램 설치에 관한 내용을 다루고 있습니다.
 
-https://github.com/RedgooseDev/goose-api/wiki/Install-guide
+https://github.com/redgoose-dev/goose-api/wiki/Install-guide
+
 
 ### dotEnv guide
 
 `.env`파일에 관한것과 거기에 들어있는 옵션들에 대하여 다룹니다.
 
-https://github.com/RedgooseDev/goose-api/wiki/dotEnv-guide
+https://github.com/redgoose-dev/goose-api/wiki/dotEnv-guide
+
 
 ### Service guide
 
