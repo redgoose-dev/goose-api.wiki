@@ -29,7 +29,7 @@ mysql 관리 프로그램이나 콘솔에서 데이터베이스 추가와 사용
 프로그램을 사용할 장소로 이동하여 다음과 같이 실행하여 프로젝트를 클론합니다.
 
 ```
-git clone https://github.com/RedgooseDev/goose-api.git
+git clone https://github.com/redgoose-dev/goose-api.git
 ```
 
 클론이 끝났으면 프로젝트 내부로 이동하여 composer install 명령으로 벤더들을 설치합니다.
@@ -53,7 +53,7 @@ nano .env
 ```
 
 `.env` 파일에서 다음 내용을 참고하여 편집합니다. 우선 작동을 위하여 필요한 항목만 수정합니다.  
-`.env`의 항목에 대한 가이드는 [.env 항목 가이드](https://github.com/RedgooseDev/goose-api/wiki/dotEnv-guide) 페이지를 참고해주세요.
+`.env`의 항목에 대한 가이드는 [.env 항목 가이드](https://github.com/redgoose-dev/goose-api/wiki/dotEnv-guide) 페이지를 참고해주세요.
 
 ```
 PATH_URL=http://localhost:8000
