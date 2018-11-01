@@ -34,7 +34,14 @@ Enter password: 1234
 
 ## goose-api container
 
-먼저 이 저장소에 있는 내용과 nginx, php, composer가 들어있는 환경을 만들기 위하여 다음 명령어로 이미지를 제작합니다.
+먼저 이 과정을 진행하기전에 저장소를 클론 받습니다.
+
+```bash
+git clone https://github.com/redgoose-dev/goose-api.git
+cd goose-api
+```
+
+이 저장소에 있는 내용과 nginx, php, composer가 들어있는 환경을 만들기 위하여 다음 명령어로 이미지를 제작합니다.
 
 ```bash
 docker build -t goose-api .
