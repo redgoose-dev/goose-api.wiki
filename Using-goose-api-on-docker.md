@@ -57,7 +57,7 @@ docker run --name goose-api \
   -v `pwd`/data/:/goose/data/ \
   -v `pwd`/data/log-nginx:/var/log/nginx \
   -p 8000:80 \
-  --link goose-api-db:127.0.0.1 \
+  --link goose-api-db:localhost \
   -d goose-api
 ```
 
