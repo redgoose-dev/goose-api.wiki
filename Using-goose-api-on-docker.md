@@ -57,7 +57,7 @@ docker run --name goose-api \
   -v `pwd`/data/:/goose/data/ \
   -v `pwd`/data/log-nginx:/var/log/nginx \
   -p 8000:80 \
-  --link goose-api-db:localhost \
+  --link goose-api-db:mysql \
   -d goose-api
 ```
 
@@ -65,4 +65,30 @@ docker run --name goose-api \
 
 ```bash
 docker exec goose-api ./script.sh install
+```
+
+`Success install!` 이라는 메시지를 볼 수 있다면 성공적으로 인스톨 되었다고 볼 수 있습니다.
+
+이제 브라우저에서 `http://localhost:8000` 주소로 접속하면 다음과 같은 메시지가 출력된다면 정상적으로 작동되는것을 볼 수 있습니다.
+
+```
+{
+  "code": 200,
+  "message": "hello goose api",
+  "success": true,
+  "url": "http:\/\/localhost:8000\/",
+  "time": "5.933ms"
+}
+```
+
+그리고 `http://localhost:8000/apps`로 접속할때 다음과 같은 메시지로 출력된다면 db도 잘 작동된다고 볼 수 있습니다.
+
+```
+{
+    "code": 401,
+    "message": "Authorization error : Not found `Authorization` in header",
+    "success": false,
+    "url": "http:\/\/localhost:8000\/apps",
+    "time": "5.623ms"
+}
 ```
