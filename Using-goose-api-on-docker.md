@@ -1,4 +1,6 @@
-## Database
+`docker`를 이용하여 goose-api 환경을 만드는 법에 대하여 소개합니다.
+
+## database container
 
 database를 사용하기 위하여 `docker`를 통하여 `mariadb`를 띄어서 사용할 수 있습니다.
 
@@ -28,4 +30,32 @@ docker run --name goose-api-db \
 docker exec -it goose-api-db /bin/bash
 mysql -ugoose goose -p
 Enter password: 1234
+```
+
+## goose-api container
+
+먼저 이 저장소에 있는 내용과 nginx, php, composer가 들어있는 환경을 만들기 위하여 다음 명령어로 이미지를 제작합니다.
+
+```bash
+docker build -t goose-api .
+```
+
+이미지 빌드 명령어대로 이미지가 만들어졌으면 이미지의 이름은 `goose-api` 일것입니다.
+
+컨테이너 만들기전에 `.env`파일이 꼭 필요하므로 다음 명령어를 한번 실행해줍니다.
+
+```bash
+./script.sh ready
+```
+
+다음으로 `nginx`와 `php-fpm`을 띄우기 위하여 다음 명령어로 컨테이너를 만듭니다.
+
+```bash
+docker run --name goose-api \
+  -v `pwd`/resource/nginx.conf:/etc/nginx/nginx.conf \
+  -v `pwd`/.env:/goose/.env \
+  -v `pwd`/data/:/goose/data/ \
+  -v `pwd`/data/log-nginx:/var/log/nginx \
+  -p 8000:80 \
+  -d goose-api
 ```
