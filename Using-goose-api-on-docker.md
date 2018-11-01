@@ -92,3 +92,12 @@ docker exec goose-api ./script.sh install
     "time": "5.623ms"
 }
 ```
+
+## 배포하기
+
+`redgoose/goose-api`와 같은 경로는 자유롭게 변경하세요.
+
+```bash
+docker build -t redgoose/goose-api .
+docker push redgoose/goose-api
+```
