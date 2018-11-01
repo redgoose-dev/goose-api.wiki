@@ -57,5 +57,12 @@ docker run --name goose-api \
   -v `pwd`/data/:/goose/data/ \
   -v `pwd`/data/log-nginx:/var/log/nginx \
   -p 8000:80 \
+  --link goose-api-db:127.0.0.1 \
   -d goose-api
+```
+
+마지막으로 다음 명령을 실행하여 `goose-api`를 인스톨합니다.
+
+```bash
+docker exec goose-api ./script.sh install
 ```
