@@ -42,7 +42,7 @@ docker build -t goose-api .
 
 이미지 빌드 명령어대로 이미지가 만들어졌으면 이미지의 이름은 `goose-api` 일것입니다.
 
-컨테이너 만들기전에 `.env`파일이 꼭 필요하므로 다음 명령어를 한번 실행해줍니다.
+컨테이너 만들기전에 `.env`파일이 꼭 필요하므로 다음 명령어를 한번 실행해줍니다. (`goose-api` 클론받은 장소라면 사용 가능합니다.)
 
 ```bash
 ./script.sh ready
@@ -92,6 +92,46 @@ docker exec goose-api ./script.sh install
     "time": "5.623ms"
 }
 ```
+
+## `goose-api` 저장소를 클론받은 장소가 아닌곳에서 설치하는 경우..
+
+이전 섹션의 예제는 `goose-api` 저장소를 클론받은 장소에서 진행하는 예제였습니다. 하지만 다른 장소에서 사용하려면 별도로 준비를 해줘야하는것들이 있습니다.
+
+### 이미지 pull 받기
+
+```bash
+docker pull redgoose/goose-api
+```
+
+### 필요한 디렉토리와 파일들 만들기
+
+다음과 같은 형태로 파일과 디렉토리를 만드세요.
+
+- `/data`
+- `/data/nginx.conf` 예제참고 (https://github.com/redgoose-dev/goose-api/blob/master/resource/nginx.conf)
+- `.env` : 예제참고 (https://github.com/redgoose-dev/goose-api/blob/master/resource/.env.example)
+
+### container 만들기
+
+다음 명령을 실행하여 컨테이너를 만드세요.
+
+```bash
+docker run --name goose-api \
+  -v `pwd`/data/nginx.conf:/etc/nginx/nginx.conf \
+  -v `pwd`/.env:/goose/.env \
+  -v `pwd`/data/:/goose/data/ \
+  -v `pwd`/data/log-nginx:/var/log/nginx \
+  -p 8000:80 \
+  --link goose-api-db:mysql \
+  -d redgoose/goose-api
+```
+
+컨테이너가 띄어졌으면 다음 명령어로 `goose-api`를 인스톨 합니다.
+
+```bash
+docker exec goose-api ./script.sh install
+```
+
 
 ## 배포하기
 
