@@ -119,10 +119,12 @@ docker pull redgoose/goose-api
 - `/data/nginx.conf`: 예제참고 (https://github.com/redgoose-dev/goose-api/blob/master/resource/nginx.conf)
 - `/data/.env`: 예제참고 (https://github.com/redgoose-dev/goose-api/blob/master/resource/.env.example)
 
-다음 스크립트를 명령을 실행하여 
+다음 스크립트를 명령을 실행하여 쉽게 디렉토리와 설정파일들을 만들 수 있습니다.
 ```bash
 curl -O https://raw.githubusercontent.com/redgoose-dev/goose-api/master/script.sh
+chmod 755 script.sh
 ./script.sh init-docker
+rm script.sh
 ```
 
 ### container 만들기
