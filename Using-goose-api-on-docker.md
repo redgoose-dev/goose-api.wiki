@@ -114,10 +114,10 @@ docker pull redgoose/goose-api
 
 다음과 같은 형태로 파일과 디렉토리를 만드세요.
 
-- `/data`: 권한은 `707`
+- `/data`
 - `/data/upload`: 권한은 `707`
 - `/data/nginx.conf`: 예제참고 (https://github.com/redgoose-dev/goose-api/blob/master/resource/nginx.conf)
-- `/.env`: 예제참고 (https://github.com/redgoose-dev/goose-api/blob/master/resource/.env.example)
+- `/data/.env`: 예제참고 (https://github.com/redgoose-dev/goose-api/blob/master/resource/.env.example)
 
 ### container 만들기
 
@@ -126,8 +126,8 @@ docker pull redgoose/goose-api
 ```bash
 docker run --name goose-api \
   -v `pwd`/data/nginx.conf:/etc/nginx/nginx.conf \
-  -v `pwd`/.env:/goose/.env \
-  -v `pwd`/data/:/goose/data/ \
+  -v `pwd`/data/.env:/goose/.env \
+  -v `pwd`/data/upload:/goose/data/upload \
   -v `pwd`/data/log-nginx:/var/log/nginx \
   -p 8000:80 \
   --link goose-api-db:mysql \
