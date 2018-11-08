@@ -41,7 +41,7 @@ git clone https://github.com/redgoose-dev/goose-api.git
 cd goose-api
 ```
 
-이 저장소에 있는 내용과 nginx, php, composer가 들어있는 환경을 만들기 위하여 다음 명령어로 이미지를 제작합니다.
+이 저장소에 있는 내용과 php, composer가 들어있는 환경을 만들기 위하여 다음 명령어로 이미지를 제작합니다.
 
 ```bash
 docker build -t goose-api .
@@ -55,14 +55,12 @@ docker build -t goose-api .
 ./script.sh ready
 ```
 
-다음으로 `nginx`와 `php-fpm`을 띄우기 위하여 다음 명령어로 컨테이너를 만듭니다.
+다음으로 `php-fpm`과 `php`서버를 띄우기 위하여 다음 명령어로 컨테이너를 만듭니다.
 
 ```bash
 docker run --name goose-api \
-  -v `pwd`/resource/nginx.conf:/etc/nginx/nginx.conf \
   -v `pwd`/.env:/goose/.env \
   -v `pwd`/data/:/goose/data/ \
-  -v `pwd`/data/log-nginx:/var/log/nginx \
   -p 8000:80 \
   --link goose-api-db:mysql \
   -d goose-api
@@ -116,7 +114,6 @@ docker pull redgoose/goose-api
 
 - `/data`
 - `/data/upload`: 권한은 `707`
-- `/data/nginx.conf`: 예제참고 (https://github.com/redgoose-dev/goose-api/blob/master/resource/nginx.conf)
 - `/data/.env`: 예제참고 (https://github.com/redgoose-dev/goose-api/blob/master/resource/.env.example)
 
 다음 스크립트를 명령을 실행하여 쉽게 디렉토리와 설정파일들을 만들 수 있습니다.
@@ -133,10 +130,8 @@ rm script.sh
 
 ```bash
 docker run --name goose-api \
-  -v `pwd`/data/nginx.conf:/etc/nginx/nginx.conf \
   -v `pwd`/data/.env:/goose/.env \
   -v `pwd`/data/upload:/goose/data/upload \
-  -v `pwd`/data/log-nginx:/var/log/nginx \
   -p 8000:80 \
   --link goose-api-db:mysql \
   -d redgoose/goose-api
