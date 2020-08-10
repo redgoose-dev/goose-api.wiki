@@ -76,7 +76,7 @@ mysql port
 
 ----
 
-### API_DEBUG
+### DEBUG
 
 `{true|false}`
 
@@ -94,7 +94,7 @@ mysql port
 브라우저에서 `METHOD=POST`형식으로 요청하면 (예를들어 로그인같은경우..) 메서드를 `options`형식으로 요청을 한번하고 서버에다 요청해도 되는지 확인하고 다시 요청합니다. (보안적인 측면인 이유..)  
 그래서 서버의 헤더에서 헤더를 설정해줄 필요가 있습니다. 만약에 서버에서 헤더를 설정할 수 없다면 php가 실행되는 API에서 설정할 수 있도록 준비해두었습니다.
 
-서버에서의 설정은 대략 다음과 같습니다. (nginx)
+서버에서의 설정은 대략적으로 다음과 같습니다. (nginx)
 
 ```
 header('Access-Control-Allow-Origin: *');
@@ -116,37 +116,26 @@ api와 서버(apache or nginx)에서 동시에 설정이 되어있으면 여러�
 
 타임존의 목록은 [List of Supported Timezones](http://php.net/manual/en/timezones.php)페이지를 참고하세요.
 
-----
+### LANGUAGE
 
-### LEVEL_PUBLIC
-
-공개용 컨텐츠에서 요구하는 유저 토큰레벨입니다.
-
-### LEVEL_ADMIN
-
-관리용 컨텐츠에서 요구하는 유저 토큰레벨입니다.  
-컨텐츠를 추가, 수정, 삭제를 할 수 있기때문에 관리자 레벨로 설정을 권장합니다.
+언어셋 설정
 
 ----
 
-### FILE\_LIMIT_SIZE
+### FILE_LIMIT_SIZE
 
 파일 업로드 사이즈 제한용량 (단위:byte)
 
-### FILE\_ALLOW_TYPE
+### FILE_ALLOW_TYPE
 
 파일 업로드 허용하는 파일타입
 
 ----
 
-### DEFAULT\_TABLE_PREFIX
-
-데이터베이스 테이블 이름 prefix
-
-### DEFAULT\_INDEX_SIZE
+### DEFAULT_INDEX_SIZE
 
 목록을 받아올때 한번에 몇개씩 가져올지에 대하여 정하는 기본값입니다.
 
-### DEFAULT\_UPLOAD\_DIR_NAME
+### DEFAULT_UPLOAD_DIR_NAME
 
 파일 업로드할때 사용되는 서브 디렉토리 이름 기본값입니다.
